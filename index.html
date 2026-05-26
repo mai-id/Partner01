@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAI Consulting — Partnership Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6B2B;
+    --teal: #00B4A6;
+    --dark: #1A1A2E;
+    --gray: #555566;
+    --lightgray: #77858e;
+    --light: #F7F8FA;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--dark);
+    max-width: 480px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--dark);
+    padding: 32px 24px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0.07;
+  }
+
+  .logo-svg { width: 100%; max-width: 320px; margin-bottom: 20px; }
+
+  .header-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .header-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  .header-title em {
+    font-style: normal;
+    color: var(--orange);
+  }
+
+  /* OPPORTUNITY BAND */
+  .opportunity {
+    background: var(--orange);
+    padding: 18px 24px;
+  }
+
+  .opp-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.75);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .opp-text {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.6;
+  }
+
+  /* SECTIONS */
+  .section {
+    background: var(--white);
+    margin: 10px 0;
+    padding: 24px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    height: 1px;
+    flex: 1;
+    background: var(--teal);
+    opacity: 0.2;
+  }
+
+  /* ARGUMENTS */
+  .argument {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .argument:last-child { margin-bottom: 0; }
+
+  .arg-number {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--orange);
+    opacity: 0.2;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 26px;
+  }
+
+  .arg-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .arg-body {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* ENGAGEMENT */
+  .eng-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 2px;
+  }
+
+  .eng-item {
+    background: var(--light);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 4px;
+  }
+
+  .eng-icon { font-size: 18px; flex-shrink: 0; }
+
+  .eng-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--dark);
+    line-height: 1.3;
+  }
+
+  .eng-stats {
+    background: var(--dark);
+    border-radius: 4px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .stat { text-align: center; }
+
+  .stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--orange);
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1px;
+  }
+
+  .stat-div {
+    width: 1px; height: 32px;
+    background: rgba(255,255,255,0.12);
+  }
+
+  /* OBJECTIONS */
+  .objection {
+    border-left: 4px solid var(--teal);
+    padding-left: 14px;
+    margin-bottom: 18px;
+  }
+
+  .objection:last-child { margin-bottom: 0; }
+
+  .obj-q {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dark);
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+
+  .obj-a {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--gray);
+    line-height: 1.7;
+  }
+
+  /* MODEL BOX */
+  .model-box {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 18px;
+    border-left: 4px solid var(--orange);
+  }
+
+  .model-text {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--gray);
+    line-height: 1.8;
+  }
+
+  .model-text strong {
+    color: var(--dark);
+    font-weight: 700;
+  }
+
+  /* NEXT STEP */
+  .next-step {
+    background: var(--dark);
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .next-arrow {
+    font-size: 22px;
+    color: var(--orange);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .next-text {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+  }
+
+  .next-text strong {
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--dark);
+    padding: 20px 24px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-url {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+  }
+
+  .footer-right { text-align: right; }
+
+  .footer-pt {
+    font-size: 10px;
+    color: rgba(255,255,255,0.25);
+    letter-spacing: 1px;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <!-- Dark version SVG logo embedded -->
+  <svg class="logo-svg" version="1.1" viewBox="0 0 755.9 188.98" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#1a1a2e" d="m0 0l755.9 0l0 188.98l-755.9 0z"/>
+    <path fill="#ffffff" d="m37.42 152.09l0 -115.2l20.64 0l44.64 53.13l44.48 -53.13l20.8 0l0 115.2l-17.44 0l0 -92.0l-47.84 56.95l-48.0 -56.95l0 92.0l-17.28 0z"/>
+    <path fill="#00b4a6" d="m186.23 152.09l0 -94.41q0 -5.75 2.8 -10.47q2.8 -4.72 7.52 -7.52q4.72 -2.81 10.48 -2.81l73.44 0q5.77 0 10.56 2.81q4.8 2.8 7.59 7.52q2.81 4.72 2.81 10.47l0 94.41l-17.44 0l0 -40.31l-80.48 0l0 40.31l-17.28 0zm17.28 -57.59l80.48 0l0 -36.33q0 -1.59 -1.13 -2.8q-1.13 -1.2 -2.88 -1.2l-72.48 0q-1.61 0 -2.81 1.2q-1.19 1.21 -1.19 2.8l0 36.33z"/>
+    <path fill="#ff6b2b" d="m319.19 152.09l0 -115.2l17.28 0l0 115.2l-17.28 0z"/>
+    <path fill="#555566" d="m364.97 149.95q-2.2 0 -4.05 -1.09q-1.83 -1.11 -2.92 -2.94q-1.09 -1.83 -1.09 -4.03l0 -22.53q0 -2.2 1.09 -4.03q1.09 -1.84 2.92 -2.94q1.84 -1.09 4.05 -1.09l31.19 0l0 5.47l-31.19 0q-1.08 0 -1.84 0.77q-0.77 0.77 -0.77 1.83l0 22.53q0 1.06 0.77 1.83q0.77 0.77 1.84 0.77l31.33 0l0 5.47l-31.33 0zm46.33 0q-2.2 0 -4.05 -1.09q-1.83 -1.11 -2.92 -2.94q-1.09 -1.83 -1.09 -4.03l0 -22.53q0 -2.2 1.09 -4.03q1.09 -1.84 2.92 -2.94q1.84 -1.09 4.05 -1.09l23.19 0q2.27 0 4.09 1.09q1.84 1.09 2.94 2.94q1.11 1.83 1.11 4.03l0 22.53q0 2.2 -1.11 4.03q-1.09 1.83 -2.94 2.94q-1.83 1.09 -4.09 1.09l-23.19 0zm0 -5.47l23.19 0q1.08 0 1.84 -0.77q0.77 -0.77 0.77 -1.83l0 -22.53q0 -1.06 -0.77 -1.83q-0.77 -0.77 -1.84 -0.77l-23.19 0q-1.08 0 -1.84 0.77q-0.77 0.77 -0.77 1.83l0 22.53q0 1.06 0.77 1.83q0.77 0.77 1.84 0.77zm37.25 5.47l0 0l0 -38.66l31.33 0q2.2 0 4.03 1.09q1.84 1.09 2.94 2.94q1.11 1.83 1.11 4.03l0 30.59l-5.47 0l0 -30.59q0 -1.06 -0.77 -1.83q-0.77 -0.77 -1.84 -0.77l-23.19 0q-1.06 0 -1.88 0.77q-0.8 0.77 -0.8 1.83l0 30.59l-5.47 0zm54.06 0q-2.2 0 -4.03 -1.09q-1.83 -1.11 -2.94 -2.94q-1.09 -1.83 -1.09 -4.03l0 -0.53l5.47 0l0 0.53q0 1.06 0.77 1.83q0.77 0.77 1.83 0.77l23.2 0q1.06 0 1.83 -0.77q0.77 -0.77 0.77 -1.83l0 -5.94q0 -1.06 -0.77 -1.83q-0.77 -0.77 -1.83 -0.77l-23.2 0q-2.2 0 -4.03 -1.09q-1.83 -1.11 -2.94 -2.94q-1.09 -1.84 -1.09 -4.03l0 -5.94q0 -2.2 1.09 -4.03q1.11 -1.84 2.94 -2.94q1.83 -1.09 4.03 -1.09l23.2 0q2.27 0 4.09 1.09q1.83 1.09 2.92 2.94q1.11 1.83 1.11 4.03l0 0.53l-5.53 0l0 -0.53q0 -1.06 -0.77 -1.83q-0.77 -0.77 -1.83 -0.77l-23.2 0q-1.06 0 -1.83 0.77q-0.77 0.77 -0.77 1.83l0 5.94q0 1.06 0.77 1.83q0.77 0.77 1.83 0.77l23.2 0q2.27 0 4.09 1.11q1.83 1.09 2.92 2.92q1.11 1.83 1.11 4.03l0 5.94q0 2.2 -1.11 4.03q-1.09 1.83 -2.92 2.94q-1.83 1.09 -4.09 1.09l-23.2 0zm44.72 0q-2.19 0 -4.03 -1.09q-1.83 -1.11 -2.94 -2.94q-1.09 -1.83 -1.09 -4.03l0 -30.59l5.47 0l0 30.59q0 1.06 0.77 1.83q0.77 0.77 1.83 0.77l23.2 0q1.06 0 1.86 -0.77q0.8 -0.77 0.8 -1.83l0 -30.59l5.47 0l0 30.59q0 2.2 -1.09 4.03q-1.09 1.83 -2.94 2.94q-1.83 1.09 -4.09 1.09l-23.2 0zm46.26 0q-2.2 0 -4.03 -1.09q-1.83 -1.11 -2.94 -2.94q-1.09 -1.83 -1.09 -4.03l0 -43.27l5.47 0l0 43.27q0 1.06 0.77 1.83q0.77 0.77 1.83 0.77l6.53 0l0 5.47l-6.53 0zm20.19 0q-2.27 0 -4.09 -1.09q-1.83 -1.11 -2.91 -2.94q-1.06 -1.83 -1.06 -4.03l0 -43.27l5.47 0l0 12.67l16.73 0l0 5.47l-16.73 0l0 25.13q0 1.06 0.77 1.83q0.77 0.77 1.83 0.77l14.14 0l0 5.47l-14.14 0zm19.54 0l0 0l0 -38.66l5.47 0l0 38.66l-5.47 0zm0 -45.86l0 0l0 -5.47l5.47 0l0 5.47l-5.47 0zm12.99 45.86l0 0l0 -38.66l31.33 0q2.2 0 4.03 1.09q1.84 1.09 2.94 2.94q1.11 1.83 1.11 4.03l0 30.59l-5.47 0l0 -30.59q0 -1.06 -0.77 -1.83q-0.77 -0.77 -1.84 -0.77l-23.19 0q-1.06 0 -1.88 0.77q-0.8 0.77 -0.8 1.83l0 30.59l-5.47 0zm52.66 15.27l0 0l0 -5.53l24.14 0q1.06 0 1.83 -0.77q0.77 -0.77 0.77 -1.84l0 -7.13l-25.8 0q-2.2 0 -4.03 -1.09q-1.83 -1.11 -2.94 -2.94q-1.09 -1.83 -1.09 -4.03l0 -22.53q0 -2.2 1.09 -4.03q1.11 -1.84 2.94 -2.94q1.83 -1.09 4.03 -1.09l23.2 0q2.27 0 4.09 1.09q1.83 1.09 2.89 2.94q1.08 1.83 1.08 4.03l0 37.72q0 2.28 -1.08 4.11q-1.06 1.83 -2.89 2.92q-1.83 1.11 -4.09 1.11l-24.14 0zm0.94 -20.73l23.2 0q1.06 0 1.83 -0.77q0.77 -0.77 0.77 -1.83l0 -22.53q0 -1.06 -0.77 -1.83q-0.77 -0.77 -1.83 -0.77l-23.2 0q-1.06 0 -1.83 0.77q-0.77 0.77 -0.77 1.83l0 22.53q0 1.06 0.77 1.83q0.77 0.77 1.83 0.77z"/>
+    <path fill="#00b4a6" d="m357.24 159.4l337.35 0l0 5.51l-337.35 0z"/>
+    <path fill="#ff6b2b" d="m37.83 159.4l299.34 0l0 5.51l-299.34 0z"/>
+  </svg>
+
+  <div class="header-tag">Partnership Proposal · Confidential</div>
+  <div class="header-title">
+    A Complete Offering for Your Clients:<br>
+    From <em>Process Efficiency</em> to Physical Automation
+  </div>
+</div>
+
+<!-- OPPORTUNITY -->
+<div class="opportunity">
+  <div class="opp-label">The Opportunity</div>
+  <div class="opp-text">SSCX can offer clients end-to-end operational transformation — from process improvement to physical automation — by partnering with MAI Consulting, a specialist warehouse automation advisory.</div>
+</div>
+
+<!-- WHY THIS MAKES SENSE -->
+<div class="section">
+  <div class="section-label">Why This Partnership Makes Sense</div>
+
+  <div class="argument">
+    <div class="arg-number">1</div>
+    <div>
+      <div class="arg-title">Completes your offering without building new capability</div>
+      <div class="arg-body">SSCX identifies inefficiencies. MAI designs the physical solution. Clients currently find this capability elsewhere — or not at all. This partnership closes that gap immediately.</div>
+    </div>
+  </div>
+
+  <div class="argument">
+    <div class="arg-number">2</div>
+    <div>
+      <div class="arg-title">The market timing is right</div>
+      <div class="arg-body">UMP has risen 6–7% for two consecutive years. The new RUU Ketenagakerjaan — mandated by the MK decision — is expected before October 2026. Your FMCG, 3PL, and retail clients are already feeling the pressure.</div>
+    </div>
+  </div>
+
+  <div class="argument">
+    <div class="arg-number">3</div>
+    <div>
+      <div class="arg-title">Simple, low-risk engagement model</div>
+      <div class="arg-body">MAI sets its rate. SSCX determines what to charge the client. No revenue sharing complexity. No exclusivity. No upfront commitment.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TYPICAL ENGAGEMENT -->
+<div class="section">
+  <div class="section-label">A Typical Engagement</div>
+  <div class="eng-list">
+    <div class="eng-item"><div class="eng-icon">🏭</div><div class="eng-label">Site Assessment & Current State Mapping</div></div>
+    <div class="eng-item"><div class="eng-icon">📊</div><div class="eng-label">Throughput & Productivity Analysis</div></div>
+    <div class="eng-item"><div class="eng-icon">📐</div><div class="eng-label">Layout Design & Flow Optimization</div></div>
+    <div class="eng-item"><div class="eng-icon">⚙️</div><div class="eng-label">Automation Recommendation</div></div>
+    <div class="eng-item"><div class="eng-icon">📋</div><div class="eng-label">Equipment Specification</div></div>
+    <div class="eng-item"><div class="eng-icon">💰</div><div class="eng-label">Business Case & ROI Model</div></div>
+    <div class="eng-item"><div class="eng-icon">🗺️</div><div class="eng-label">Implementation Roadmap</div></div>
+  </div>
+  <div class="eng-stats">
+    <div class="stat">
+      <div class="stat-value">72 hrs</div>
+      <div class="stat-label">Per engagement</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-value">IDR 144jt</div>
+      <div class="stat-label">Standard rate</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-value">FMCG · 3PL</div>
+      <div class="stat-label">Target sectors</div>
+    </div>
+  </div>
+</div>
+
+<!-- OBJECTIONS -->
+<div class="section">
+  <div class="section-label">Addressing Your Questions</div>
+
+  <div class="objection">
+    <div class="obj-q">Can we trust this partner's capability?</div>
+    <div class="obj-a">MAI's principal brings nearly 20 years across Siemens, ABB Australia, KPMG, and one of Southeast Asia's largest automated logistics operations. Practitioner expertise — not theoretical consulting.</div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q">Does this cannibalize our offering?</div>
+    <div class="obj-a">No. SSCX's strength is process and people. MAI's focus is physical systems and automation economics. Complementary disciplines — not competing ones.</div>
+  </div>
+
+  <div class="objection">
+    <div class="obj-q">Is the market large enough?</div>
+    <div class="obj-a">~500 large warehouse sites across FMCG, 3PL, and retail in Indonesia, with 10–15% actively investing in improvement at any time. A significant and growing addressable market.</div>
+  </div>
+</div>
+
+<!-- MODEL -->
+<div class="section">
+  <div class="section-label">Engagement Model</div>
+  <div class="model-box">
+    <div class="model-text">
+      MAI Consulting works exclusively through consulting partners.<br><br>
+      <strong>You set the client price.</strong> We set our rate. The difference is yours. No complexity, no conflict — just a clean specialist partnership that makes your offering stronger.
+    </div>
+  </div>
+</div>
+
+<!-- NEXT STEP -->
+<div class="section">
+  <div class="section-label">Proposed Next Step</div>
+  <div class="next-step">
+    <div class="next-arrow">→</div>
+    <div class="next-text">
+      <strong>A brief alignment session with your practice leads</strong> to explore fit and identify the first joint client opportunity.<br><br>
+      No commitment required. One conversation to see if this works.
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-url">linktr.ee/mai.id</div>
+  <div class="footer-right">
+    <div class="footer-pt">PT MARI AKSELERASI INDONESIA</div>
+    <div class="footer-pt">Warehouse Automation · Integrated Solutions</div>
+  </div>
+</div>
+
+</body>
+</html>
